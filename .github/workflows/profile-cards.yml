@@ -1,0 +1,55 @@
+name: Refresh public profile cards
+
+on:
+  schedule:
+    - cron: '23 23 * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Commit changed cards to main'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'ChenHanWu-AI/ChenHanWu-AI' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Generate and validate both cards
+        env:
+          PROFILE_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/refresh.py --output "$RUNNER_TEMP/profile-cards"
+      - name: Compare validated cards
+        id: compare
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files --error-unmatch -- stats.svg languages.svg
+          for file in stats.svg languages.svg; do
+            test -s "$RUNNER_TEMP/profile-cards/$file"
+            test -f "$file" && test ! -L "$file" || exit 1
+          done
+          cp "$RUNNER_TEMP/profile-cards/"{stats,languages}.svg .
+          git add -- stats.svg languages.svg
+          git diff --cached --stat -- stats.svg languages.svg
+          if git diff --cached --quiet -- stats.svg languages.svg; then
+            echo 'No changes.'
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit changed cards together
+        if: steps.compare.outputs.changed == 'true' && (github.event_name == 'schedule' || inputs.apply)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore: refresh public profile cards' -- stats.svg languages.svg
+          git push origin HEAD:refs/heads/main
