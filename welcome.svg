@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="242" viewBox="0 0 1000 242">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="1" y2=".45"><stop stop-color="#246bf6"/><stop offset=".38" stop-color="#7742ed"/><stop offset=".72" stop-color="#be37dd"/><stop offset="1" stop-color="#ff6986"/></linearGradient>
+ <linearGradient id="orb" x2=".7" y2="1"><stop stop-color="#ffea92"/><stop offset=".46" stop-color="#ff9e7c"/><stop offset="1" stop-color="#e942a5"/></linearGradient>
+ <linearGradient id="moon" x2=".4" y2="1"><stop stop-color="#94fffe"/><stop offset="1" stop-color="#6893ff"/></linearGradient>
+ <path id="star" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12Z"/>
+ <clipPath id="box"><rect width="1000" height="242" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#box)">
+<path fill="url(#sky)" opacity=".25" d="M0 0H1000V206Q850 144 660 212T245 201Q108 155 0 218Z"/>
+<path fill="url(#sky)" opacity=".46" d="M0 0H1000V178Q851 232 685 207T354 210T0 184Z"/>
+<path fill="url(#sky)" d="M0 0H1000V181C834 121 748 243 544 197S247 241 0 167Z"/>
+<g fill="#fff" opacity=".35"><circle cx="216" cy="59" r="3"/><circle cx="364" cy="25" r="2"/><circle cx="42" cy="145" r="2"/><circle cx="812" cy="142" r="3"/><circle cx="974" cy="80" r="2"/><circle cx="546" cy="43" r="3"/><circle cx="757" cy="174" r="2"/><circle cx="183" cy="171" r="2"/><circle cx="117" cy="24" r="2"/></g>
+<g fill="#fff4ac"><use xlink:href="#star" transform="translate(60 45)"/><use xlink:href="#star" transform="translate(771 43) scale(.8)"/><use xlink:href="#star" transform="translate(238 145) scale(.85)"/><use xlink:href="#star" transform="translate(946 128) scale(1.3)"/></g>
+<g fill="white"><use xlink:href="#star" transform="translate(173 65) scale(.6)"/><use xlink:href="#star" transform="translate(637 26) scale(.7)"/><use xlink:href="#star" transform="translate(844 61) scale(.6)"/><use xlink:href="#star" transform="translate(925 31) scale(.8)"/></g>
+<g transform="translate(113 107) rotate(-23)">
+<ellipse rx="65" ry="14" stroke="#fff4bd" stroke-width="6" fill="none"/>
+<circle r="38" fill="url(#orb)"/><path d="M-31 -21 Q0 -11 31 -21M-36 8Q0 19 36 8" stroke="#ffde92" opacity=".48" stroke-width="7" fill="none"/>
+<path d="M-65 0A65 14 0 0 0 65 0" fill="none" stroke="#fff4bd" stroke-width="6"/></g>
+<g transform="translate(887 91) rotate(32)"><circle r="26" fill="url(#moon)"/><path d="M-17 -9 Q-10 -21 4 -19" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" opacity=".6"/><circle cx="8" cy="7" r="5" fill="#7061db" opacity=".3"/></g>
+<g font-family="Trebuchet MS,Arial,sans-serif" text-anchor="middle">
+<text x="500" y="110" font-weight="bold" font-size="68" letter-spacing="-2.7" fill="#4a199c" opacity=".48">Hi, I'm ChenHanWu!</text>
+<text x="500" y="105" font-weight="bold" font-size="68" letter-spacing="-2.7" fill="white">Hi, I'm ChenHanWu!</text>
+<text x="500" y="150" fill="white" font-size="21" font-weight="bold" letter-spacing="1.2">Java　✦　AI Agents　✦　Web Development</text></g></g></svg>
