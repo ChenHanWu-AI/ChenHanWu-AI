@@ -4,6 +4,8 @@
 
 **敲了那么多年代码，你给我说 AI 时代来了？** 👀
 
+现状：致力于探索 Agent Harness 与 Web 应用的深度融合，研究低延迟、环境感知与自然交互的网站原生智能体。目前已有成果🪐[**trayas-blog**](https://github.com/ChenHanWu-AI/trayas-blog)—— 以个人博客为实验载体，构建内置 Agent Harness 的 AI 原生网站，实现自然语言驱动的页面操作、上下文感知、可逆编辑与个性化阅读，探索智能体从外部调用走向网站原生交互的可能性。
+
 穷则独善其身，达则兼善天下。
 
 ### ⚡ Tech stack
